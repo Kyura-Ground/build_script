@@ -25,12 +25,12 @@ git clone --depth=1 -b Infinity \
     https://github.com/Kyura-Ground/local_manifests.git .repo/local_manifests
 
 # Sync
-repo sync -c --force-sync --optimized-fetch --no-tags --no-clone-bundle --prune -j$(nproc --all) --jobs-network=4
+repo sync -c --force-sync --optimized-fetch --no-tags --no-clone-bundle --prune -j$(nproc --all)
 
 # KernelSU
 (
     cd kernel/asus/sdm660
-    curl -fLSs https://raw.githubusercontent.com/backslashxx/KernelSU/master/kernel/setup.sh | bash -s master
+    curl -LSs "https://raw.githubusercontent.com/Kyura-Ground/BakaSU/main/kernel/setup.sh" | bash -s main
 )
 
 # Build environment
