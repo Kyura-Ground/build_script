@@ -55,7 +55,8 @@ for rel in ['device/asus/X00TD/arrow_X00TD.mk',
             'kernel/asus/sdm660/arch/arm64/configs/vendor/sdm660-perf_defconfig',
             'kernel/asus/sdm660/arch/arm64/configs/vendor/common.config',
             'kernel/asus/sdm660/arch/arm64/configs/vendor/debugfs.config',
-            'kernel/asus/sdm660/arch/arm64/configs/vendor/X00TD.config']:
+            'kernel/asus/sdm660/arch/arm64/configs/vendor/X00TD.config',
+            'kernel/asus/sdm660/arch/arm64/configs/vendor/extra/ksu.config']:
     p=pathlib.Path(rel);p.parent.mkdir(parents=True,exist_ok=True);p.write_text('# fixture\\n')
 p=pathlib.Path('kernel/asus/sdm660/Makefile')
 p.write_text('VERSION = 4\\nPATCHLEVEL = '+('4' if os.environ.get('WRONG_KERNEL') else '19')+'\\n')
@@ -66,9 +67,9 @@ shutil.copy2(os.environ['ENV_FIXTURE'],p)
 import json,os,sys,pathlib
 args=sys.argv[1:]
 if any('/kernel/setup.sh' in arg for arg in args):
-    assert args[-1]=='https://raw.githubusercontent.com/backslashxx/KernelSU/master/kernel/setup.sh'
+    assert args[-1]=='https://raw.githubusercontent.com/manipvlator/KernelSU/main/kernel/setup.sh'
     if os.environ.get('KSU_SETUP_FAIL')=='1':sys.exit(22)
-    print('test "$1" = master || exit 1')
+    print('test "$1" = main || exit 1')
     print('mkdir -p KernelSU/kernel')
     print('printf "config KSU\\n" > KernelSU/kernel/Kconfig')
     print('ln -s ../KernelSU/kernel drivers/kernelsu')
@@ -179,7 +180,7 @@ for p in Path('out/target/product/X00TD').glob('*.zip'):p.unlink()
             assert (work/'events.log').read_text().splitlines() == ['lunch', 'installclean', 'bacon']
             kernel = work/'kernel/asus/sdm660'
             assert (kernel/'drivers/kernelsu').resolve() == kernel/'KernelSU/kernel'
-            for fragment in ('sdm660-perf_defconfig', 'common.config', 'debugfs.config', 'X00TD.config'):
+            for fragment in ('sdm660-perf_defconfig', 'common.config', 'debugfs.config', 'X00TD.config', 'extra/ksu.config'):
                 assert (kernel/'arch/arm64/configs/vendor'/fragment).read_text() == '# fixture\n'
             if env.get('NO_ARTIFACT') != '1':
                 assert (out/'Arrow-v13.1_reg-X00TD-20261201-vanilla.zip').is_file()
