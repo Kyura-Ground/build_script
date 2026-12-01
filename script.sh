@@ -16,7 +16,7 @@ remove_lists=(
 )
 rm -rf -- "${remove_lists[@]}"
 
-# Source LineageOS dan local manifest
+# Source ArrowOS-HK dan local manifest
 repo init --depth=1 --git-lfs \
     -u https://github.com/ArrowOS-HK/android_manifest.git -b arrow-13.1 \
     -g default,-mips,-darwin,-notdefault
@@ -45,14 +45,14 @@ set -e
 [ "$envsetup_status" -eq 0 ] || exit "$envsetup_status"
 
 # Vanilla; signing keys disinkronkan oleh local manifest.
-unset WITH_GAPPS TARGET_GAPPS_VARIANT
-export WITH_GMS=false
-lunch lineage_X00TD-cp2a-userdebug
+unset WITH_GAPPS TARGET_GAPPS_VARIANT WITH_GMS
+export ARROW_GAPPS=false
+lunch arrow_X00TD-userdebug
 make installclean
 m bacon
 
 # Upload Vanilla
-for file in out/target/product/X00TD/lineage-24.0-*-X00TD.zip; do
+for file in out/target/product/X00TD/Arrow-v13.1_*-X00TD-*-vanilla.zip; do
     if [ -f "$file" ]; then
         echo "Mengupload: $file"
         curl -fS --retry 3 -T "$file" -u :8490fc51-f593-4c87-8e35-3379cf5a94a3 https://pixeldrain.com/api/file/

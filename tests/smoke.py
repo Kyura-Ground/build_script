@@ -21,7 +21,7 @@ def write(path, content, executable=False):
         path.chmod(0o755)
 
 
-with tempfile.TemporaryDirectory(prefix='lineage24-builder-test-') as directory:
+with tempfile.TemporaryDirectory(prefix='arrow13-builder-test-') as directory:
     tmp = Path(directory)
     mockbin = tmp / 'bin'
     mockbin.mkdir()
@@ -31,7 +31,7 @@ args=sys.argv[1:]
 with open(os.environ['CALL_LOG'],'a') as f:f.write(json.dumps(['git',*args])+'\\n')
 if args[0]=='clone':
     branch_arg = '--branch' if '--branch' in args else '-b'
-    assert args[args.index(branch_arg)+1]=='lineage-24.0'
+    assert args[args.index(branch_arg)+1]=='Arrow'
     assert 'https://github.com/Kyura-Ground/local_manifests.git' in args
     pathlib.Path(args[-1]).mkdir(parents=True)
 ''', True)
@@ -40,21 +40,25 @@ import os,pathlib,sys,json,shutil
 args=sys.argv[1:]
 with open(os.environ['CALL_LOG'],'a') as f:f.write(json.dumps(['repo',*args])+'\\n')
 if args[0]=='init':
-    assert args[args.index('-b')+1]=='lineage-24.0'
-    assert args[args.index('-u')+1]=='https://github.com/LineageOS/android.git'
+    assert args[args.index('-b')+1]=='arrow-13.1'
+    assert args[args.index('-u')+1]=='https://github.com/ArrowOS-HK/android_manifest.git'
     sys.exit(0)
 assert args[0]=='sync'
-assert '-j8' in args and '--jobs-network=4' in args
+assert any(arg.startswith('-j') and arg[2:].isdigit() and int(arg[2:]) > 0 for arg in args)
+assert '--jobs-network=4' in args
 if os.environ.get('SYNC_FAIL')=='1':sys.exit(17)
-for rel in ['device/asus/X00TD/lineage_X00TD.mk',
+for rel in ['device/asus/X00TD/arrow_X00TD.mk',
             'device/asus/sdm660-common/BoardConfigCommon.mk',
             'vendor/asus/X00TD/X00TD-vendor.mk',
             'vendor/asus/sdm660-common/sdm660-common-vendor.mk',
             'kernel/asus/sdm660/drivers/Makefile','kernel/asus/sdm660/drivers/Kconfig',
-            'kernel/asus/sdm660/arch/arm64/configs/X00TD_defconfig']:
+            'kernel/asus/sdm660/arch/arm64/configs/vendor/sdm660-perf_defconfig',
+            'kernel/asus/sdm660/arch/arm64/configs/vendor/common.config',
+            'kernel/asus/sdm660/arch/arm64/configs/vendor/debugfs.config',
+            'kernel/asus/sdm660/arch/arm64/configs/vendor/X00TD.config']:
     p=pathlib.Path(rel);p.parent.mkdir(parents=True,exist_ok=True);p.write_text('# fixture\\n')
 p=pathlib.Path('kernel/asus/sdm660/Makefile')
-p.write_text('VERSION = 4\\nPATCHLEVEL = '+('19' if os.environ.get('WRONG_KERNEL') else '4')+'\\n')
+p.write_text('VERSION = 4\\nPATCHLEVEL = '+('4' if os.environ.get('WRONG_KERNEL') else '19')+'\\n')
 p=pathlib.Path('build/envsetup.sh');p.parent.mkdir(parents=True,exist_ok=True)
 shutil.copy2(os.environ['ENV_FIXTURE'],p)
 ''', True)
@@ -71,7 +75,7 @@ if any('/kernel/setup.sh' in arg for arg in args):
     sys.exit(0)
 assert '-T' in args
 path=pathlib.Path(args[args.index('-T')+1])
-assert path.name.startswith('lineage-24.0-') and path.suffix=='.zip'
+assert path.name.startswith('Arrow-v13.1_') and path.name.endswith('-vanilla.zip')
 assert args[args.index('-u')+1]==os.environ['EXPECTED_PIX_AUTH']
 with open(os.environ['CALL_LOG'],'a') as f:f.write(json.dumps(['upload',path.name])+'\\n')
 if os.environ.get('UPLOAD_FAIL')=='1' or path.stat().st_size==0:sys.exit(22)
@@ -89,17 +93,17 @@ for p in Path('out/target/product/X00TD').glob('*.zip'):p.unlink()
         # An optional Android probe must not terminate sourcing.
         false
         lunch() {
-            [[ "$#" == 1 && "$1" == lineage_X00TD-cp2a-userdebug ]] || return 41
+            [[ "$#" == 1 && "$1" == arrow_X00TD-userdebug ]] || return 41
             [[ -z "${WITH_GAPPS+x}" ]] || return 42
             [[ "${LUNCH_FAIL:-0}" != 1 ]] || return 19
             printf 'lunch\\n' >> "$EVENT_LOG"
         }
         breakfast() {
             [[ "$*" == "X00TD userdebug" ]] || return 43
-            lunch lineage_X00TD-cp2a-userdebug
+            lunch arrow_X00TD-userdebug
         }
         m() {
-            [[ "${WITH_GMS:-}" == false && -z "${TARGET_GAPPS_VARIANT+x}" ]] || return 45
+            [[ "${ARROW_GAPPS:-}" == false && -z "${WITH_GMS+x}" && -z "${TARGET_GAPPS_VARIANT+x}" ]] || return 45
             [[ "${BUILD_USERNAME:-}" == kyura && "${BUILD_HOSTNAME:-}" == crave ]] || return 46
             local target="${!#}"
             printf '%s\\n' "$target" >> "$EVENT_LOG"
@@ -113,12 +117,12 @@ for p in Path('out/target/product/X00TD').glob('*.zip'):p.unlink()
             mkdir -p out/target/product/X00TD
             [[ "${NO_ARTIFACT:-0}" != 1 ]] || return 0
             if [[ "${EMPTY_ARTIFACT:-0}" == 1 ]]; then
-                : > out/target/product/X00TD/lineage-24.0-new-UNOFFICIAL-X00TD.zip
+                : > out/target/product/X00TD/Arrow-v13.1_reg-X00TD-20261201-vanilla.zip
             else
-                printf 'fixture zip\\n' > out/target/product/X00TD/lineage-24.0-new-UNOFFICIAL-X00TD.zip
+                printf 'fixture zip\\n' > out/target/product/X00TD/Arrow-v13.1_reg-X00TD-20261201-vanilla.zip
             fi
-            if [[ "${EXTRA_LINEAGE_ZIP:-0}" == 1 ]]; then
-                printf 'another zip\\n' > out/target/product/X00TD/lineage-24.0-custom-X00TD.zip
+            if [[ "${EXTRA_ARROW_ZIP:-0}" == 1 ]]; then
+                printf 'another zip\\n' > out/target/product/X00TD/Arrow-v13.1_custom-X00TD-20261201-vanilla.zip
                 printf 'other ROM\\n' > out/target/product/X00TD/Project_Infinity-X.zip
             fi
         }
@@ -143,10 +147,10 @@ for p in Path('out/target/product/X00TD').glob('*.zip'):p.unlink()
             (work/'vendor/asus/.git').mkdir()
         out = work/'out/target/product/X00TD'
         out.mkdir(parents=True)
-        stale = work/'lineage-24.0-old-UNOFFICIAL-X00TD.zip'
+        stale = work/'Arrow-v13.1_reg-X00TD-20000101-vanilla.zip'
         stale.write_bytes(b'old zip')
         if name == 'stale-artifact':
-            old_package = out/'lineage-24.0-stale-UNOFFICIAL-X00TD.zip'
+            old_package = out/'Arrow-v13.1_reg-X00TD-20000102-vanilla.zip'
             old_package.write_bytes(b'old output zip')
             os.utime(old_package, (1, 1))
         os.utime(stale, (1, 1))
@@ -154,7 +158,7 @@ for p in Path('out/target/product/X00TD').glob('*.zip'):p.unlink()
                    HOME=os.environ['HOME'],
                    ENV_FIXTURE=str(tmp/'envsetup.sh'), CALL_LOG=str(work/'calls.jsonl'),
                    EVENT_LOG=str(work/'events.log'), WITH_GAPPS='true',
-                   WITH_GMS='true', TARGET_GAPPS_VARIANT='full',
+                   WITH_GMS='true', TARGET_GAPPS_VARIANT='full', ARROW_GAPPS='true',
                    EXPECTED_PIX_AUTH=PIXELDRAIN_AUTH)
         env.update(overrides or {})
         result = subprocess.run(['bash', str(ROOT/'script.sh')], cwd=work, env=env,
@@ -170,26 +174,27 @@ for p in Path('out/target/product/X00TD').glob('*.zip'):p.unlink()
         assert bool(uploads) == ((expected_status == 0 and env.get('NO_ARTIFACT') != '1') or name in ['upload-failure','empty-artifact']), name
         assert stale.name not in uploads
         if name in ['upload-failure','empty-artifact']:
-            assert (out/'lineage-24.0-new-UNOFFICIAL-X00TD.zip').is_file()
+            assert (out/'Arrow-v13.1_reg-X00TD-20261201-vanilla.zip').is_file()
         if expected_status == 0:
             assert (work/'events.log').read_text().splitlines() == ['lunch', 'installclean', 'bacon']
             kernel = work/'kernel/asus/sdm660'
             assert (kernel/'drivers/kernelsu').resolve() == kernel/'KernelSU/kernel'
-            assert (kernel/'arch/arm64/configs/X00TD_defconfig').read_text() == '# fixture\n'
+            for fragment in ('sdm660-perf_defconfig', 'common.config', 'debugfs.config', 'X00TD.config'):
+                assert (kernel/'arch/arm64/configs/vendor'/fragment).read_text() == '# fixture\n'
             if env.get('NO_ARTIFACT') != '1':
-                assert (out/'lineage-24.0-new-UNOFFICIAL-X00TD.zip').is_file()
-                assert not (work/'lineage-24.0-new-UNOFFICIAL-X00TD.zip').exists()
-            if env.get('EXTRA_LINEAGE_ZIP') == '1':
-                assert len(uploads) == 2 and 'lineage-24.0-custom-X00TD.zip' in uploads
-                assert (out/'lineage-24.0-custom-X00TD.zip').is_file()
-                assert not (work/'lineage-24.0-custom-X00TD.zip').exists()
+                assert (out/'Arrow-v13.1_reg-X00TD-20261201-vanilla.zip').is_file()
+                assert not (work/'Arrow-v13.1_reg-X00TD-20261201-vanilla.zip').exists()
+            if env.get('EXTRA_ARROW_ZIP') == '1':
+                assert len(uploads) == 2 and 'Arrow-v13.1_custom-X00TD-20261201-vanilla.zip' in uploads
+                assert (out/'Arrow-v13.1_custom-X00TD-20261201-vanilla.zip').is_file()
+                assert not (work/'Arrow-v13.1_custom-X00TD-20261201-vanilla.zip').exists()
                 assert (out/'Project_Infinity-X.zip').is_file()
         print(name+': PASS')
 
     run('ksu')
     run('combined-vendor-checkout')
     run('bounded-network-sync')
-    run('lineage-wildcard', {'EXTRA_LINEAGE_ZIP': '1'})
+    run('arrow-wildcard', {'EXTRA_ARROW_ZIP': '1'})
     run('sync-failure', {'SYNC_FAIL': '1'}, 17)
     run('ksu-setup-failure', {'KSU_SETUP_FAIL': '1'}, 22)
     run('env-failure', {'ENV_FAIL': '1'}, 7)
