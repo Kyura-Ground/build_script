@@ -18,10 +18,10 @@ rm -rf -- "${remove_lists[@]}"
 
 # Source LineageOS dan local manifest
 repo init --depth=1 --git-lfs \
-    -u https://github.com/LineageOS/android.git -b lineage-24.0 \
+    -u https://github.com/ArrowOS-HK/android_manifest.git -b arrow-13.1 \
     -g default,-mips,-darwin,-notdefault
 
-git clone --depth=1 -b lineage-24.0-5.4 \
+git clone --depth=1 -b Arrow \
     https://github.com/Kyura-Ground/local_manifests.git .repo/local_manifests
 
 # Sync
