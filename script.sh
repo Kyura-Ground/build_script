@@ -18,7 +18,7 @@ rm -rf -- "${remove_lists[@]}"
 
 # Source ArrowOS-HK dan local manifest
 repo init --depth=1 --git-lfs \
-    -u https://github.com/ArrowOS-HK/android_manifest.git -b arrow-13.1 \
+    -u https://github.com/ArrowOS-HK/android_manifest.git -b arrow-13.1_ext \
     -g default,-mips,-darwin,-notdefault
 
 git clone --depth=1 -b Arrow \
