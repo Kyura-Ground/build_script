@@ -21,7 +21,7 @@ repo init --depth=1 --git-lfs \
     -u https://github.com/ArrowOS-HK/android_manifest.git -b arrow-13.1_ext \
     -g default,-mips,-darwin,-notdefault
 
-git clone --depth=1 -b Arrow \
+git clone --depth=1 -b arrow-13.1_ext \
     https://github.com/Kyura-Ground/local_manifests.git .repo/local_manifests
 
 # Sync

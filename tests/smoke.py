@@ -31,7 +31,7 @@ args=sys.argv[1:]
 with open(os.environ['CALL_LOG'],'a') as f:f.write(json.dumps(['git',*args])+'\\n')
 if args[0]=='clone':
     branch_arg = '--branch' if '--branch' in args else '-b'
-    assert args[args.index(branch_arg)+1]=='Arrow'
+    assert args[args.index(branch_arg)+1]=='arrow-13.1_ext'
     assert 'https://github.com/Kyura-Ground/local_manifests.git' in args
     pathlib.Path(args[-1]).mkdir(parents=True)
 ''', True)
@@ -40,7 +40,7 @@ import os,pathlib,sys,json,shutil
 args=sys.argv[1:]
 with open(os.environ['CALL_LOG'],'a') as f:f.write(json.dumps(['repo',*args])+'\\n')
 if args[0]=='init':
-    assert args[args.index('-b')+1]=='arrow-13.1'
+    assert args[args.index('-b')+1]=='arrow-13.1_ext'
     assert args[args.index('-u')+1]=='https://github.com/ArrowOS-HK/android_manifest.git'
     sys.exit(0)
 assert args[0]=='sync'

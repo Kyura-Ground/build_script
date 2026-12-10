@@ -5,10 +5,9 @@ Run `script.sh` from an empty server directory or an Android source root with
 local manifest, sync, KernelSU, envsetup, lunch, installclean, build and upload.
 Sync limits network fetches to four jobs and uses `nproc --all` checkout jobs.
 
-It selects `ArrowOS-HK/android_manifest` branch `arrow-13.1` and Kyura-Ground
-local manifest branch `Arrow`, which tracks the matching device/common/vendor/
-kernel 4.19 branches. The common device repository is private, so source sync
-requires authenticated GitHub access.
+It selects `ArrowOS-HK/android_manifest` branch `arrow-13.1_ext` and Kyura-Ground
+local manifest branch `arrow-13.1_ext`. The manifest tracks device/common branch
+`arrow-13.1_ext` and vendor/kernel 4.19 branch `lineage-20.0`.
 
 Vanilla builds explicitly set `ARROW_GAPPS=false` and use
 `lunch arrow_X00TD-userdebug`, `make installclean` and `m bacon`. The existing
