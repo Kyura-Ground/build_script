@@ -67,7 +67,7 @@ shutil.copy2(os.environ['ENV_FIXTURE'],p)
 import json,os,sys,pathlib
 args=sys.argv[1:]
 if any('/kernel/setup.sh' in arg for arg in args):
-    assert args[-1]=='https://raw.githubusercontent.com/manipvlator/KernelSU/main/kernel/setup.sh'
+    assert args[-1]=='https://raw.githubusercontent.com/MasMasBertelur/KernelSU/main/kernel/setup.sh'
     if os.environ.get('KSU_SETUP_FAIL')=='1':sys.exit(22)
     print('test "$1" = main || exit 1')
     print('mkdir -p KernelSU/kernel')

@@ -7,7 +7,8 @@ Sync limits network fetches to four jobs and uses `nproc --all` checkout jobs.
 
 It selects `ArrowOS-HK/android_manifest` branch `arrow-13.1_ext` and Kyura-Ground
 local manifest branch `arrow-13.1_ext`. The manifest tracks device/common branch
-`arrow-13.1_ext` and vendor/kernel 4.19 branch `lineage-20.0`.
+`arrow-13.1_ext`, vendor branch `lineage-20.0` and kernel 4.19 branch
+`lineage-24.0`. KernelSU uses `MasMasBertelur/KernelSU` branch `main`.
 
 Vanilla builds explicitly set `ARROW_GAPPS=false` and use
 `lunch arrow_X00TD-userdebug`, `make installclean` and `m bacon`. The existing
