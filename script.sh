@@ -18,14 +18,14 @@ rm -rf -- "${remove_lists[@]}"
 
 # Source LineageOS dan local manifest
 repo init --depth=1 --git-lfs \
-    -u https://github.com/crdroidandroid/android.git -b 17.0 \
+    -u https://github.com/LineageOS/android.git -b lineage-24.0 \
     -g default,-mips,-darwin,-notdefault
 
 git clone --depth=1 -b lineage-24.0 \
     https://github.com/Kyura-Ground/local_manifests.git .repo/local_manifests
 
 # Sync
-repo sync -c --force-sync --optimized-fetch --no-tags --no-clone-bundle --prune -j$(nproc --all)
+repo sync -c --force-sync --optimized-fetch --no-tags --no-clone-bundle --prune -j8 --jobs-network=4
 
 # KernelSU
 (
