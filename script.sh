@@ -30,7 +30,7 @@ repo sync -c --force-sync --optimized-fetch --no-tags --no-clone-bundle --prune 
 # KernelSU
 (
     cd kernel/asus/sdm660
-    curl -LSs "https://raw.githubusercontent.com/Kyura-Ground/BakaSU/main/kernel/setup.sh" | bash -s main
+    curl -fLSs https://raw.githubusercontent.com/MasMasBertelur/KernelSU/main/kernel/setup.sh | bash -s main
 )
 
 # Build environment
