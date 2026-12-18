@@ -47,7 +47,7 @@ set -e
 # Vanilla; signing keys disinkronkan oleh local manifest.
 unset WITH_GAPPS TARGET_GAPPS_VARIANT
 export WITH_GAPPS=false
-lunch infinity_X00TD-user
+lunch infinity_X00TD-userdebug
 make installclean
 m bacon
 
