@@ -18,7 +18,7 @@ rm -rf -- "${remove_lists[@]}"
 
 # Source LineageOS dan local manifest
 repo init --depth=1 --git-lfs \
-    -u https://github.com/LineageOS/android.git -b lineage-24.0 \
+    -u https://github.com/crdroidandroid/android.git -b 17.0 \
     -g default,-mips,-darwin,-notdefault
 
 git clone --depth=1 -b lineage-24.0 \
