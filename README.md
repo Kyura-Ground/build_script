@@ -6,7 +6,7 @@ local manifest, sync, KernelSU, envsetup, lunch, installclean, build and upload.
 Sync uses all available CPUs for parallel checkout and fetch work.
 
 It selects `LineageOS/android` and local manifest branch `lineage-24.0`, installs
-KernelSU from `MasMasBertelur/KernelSU` main, and builds vanilla with `lunch
+BakaSU from `Kyura-Ground/BakaSU` main, and builds vanilla with `lunch
 lineage_X00TD-cp2a-userdebug`, `make installclean` and `m bacon`. The X00TD
 BoardConfig merges `vendor/extra/ksu.config` after the base defconfig.
 Signing keys are preserved. ZIP files remain in `out/target/product/X00TD/`
